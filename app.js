@@ -43,6 +43,13 @@ function syncEditForm(key) { const project = projectCatalog[key]; if (!project) 
 function projectFromRow(row) { const code = row?.children[2]?.textContent.trim(); const entry = Object.entries(projectCatalog).find(([, project]) => project.code === code); if (entry) { selectedProjectKey = entry[0]; const picker = document.querySelector('#item-project-select'); if (picker) { picker.value = entry[0]; picker.dispatchEvent(new Event('change')); } else syncDashboardData(selectedProjectKey); } }
 document.querySelectorAll('#projects-table tbody tr').forEach(row => row.addEventListener('click', () => projectFromRow(row)));
 document.querySelectorAll('.view-detail').forEach(button => button.addEventListener('click', () => projectFromRow(button.closest('tr'))));
+document.querySelectorAll('.edit-project-action').forEach(button => button.addEventListener('click', event => {
+  event.stopPropagation();
+  const row = button.closest('tr');
+  projectFromRow(row);
+  syncEditForm(selectedProjectKey);
+  showPage('editProject');
+}));
 document.querySelectorAll('.primary-btn').forEach(button => { if (button.textContent.includes('Edit Project')) button.addEventListener('click', () => { syncEditForm(selectedProjectKey); showPage('editProject'); }); });
 document.querySelectorAll('.primary-btn').forEach(button => { if (button.textContent.includes('Add Item')) button.addEventListener('click', () => { syncAddItemForm(selectedProjectKey); showPage('addItem'); }); });
 function createNewProject() { const value = name => newProjectForm.querySelector(`[name="${name}"]`).value.trim(); const key = `project-${Date.now()}`; const total = Number(value('amount') || 0); const paid = Number(value('paid') || 0); const project = { name: value('projectName'), code: value('projectCode'), location: value('location'), client: value('client'), start: value('startDate'), end: value('endDate'), status: value('status') || 'In Progress', total: total.toLocaleString('en-IN'), paid: paid.toLocaleString('en-IN'), balance: Math.max(0, total - paid).toLocaleString('en-IN'), progress: 0, items: [['Initial project setup','Unit','1','0','0','0','0',0]] }; projectCatalog[key] = project; const picker = document.querySelector('#item-project-select'); if (picker) { const option = document.createElement('option'); option.value = key; option.textContent = `${project.name} (${project.code})`; picker.appendChild(option); picker.value = key; picker.dispatchEvent(new Event('change')); } syncEditForm(key); alert('Project created. You can now edit its details from the Project Dashboard.'); }
