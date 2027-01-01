@@ -117,3 +117,19 @@
 
 .mobile-menu-toggle { display: none; }
 @media (max-width: 900px) { .mobile-menu-toggle { display: inline-flex; } }
+
+@media (max-width: 900px) {
+  .table-scroll { overflow: visible; max-width: 100%; }
+  .table-scroll table { display: block; width: 100%; white-space: normal; }
+  .table-scroll thead { display: none; }
+  .table-scroll tbody { display: grid; gap: 10px; }
+  .table-scroll tbody tr { display: block; overflow: hidden; border: 1px solid #d7e0eb; border-radius: 8px; background: #fff; box-shadow: 0 1px 4px #0c376010; }
+  .table-scroll tbody tr:hover { background: #fff; }
+  .table-scroll tbody td { display: grid; grid-template-columns: minmax(105px, .8fr) minmax(0, 1.2fr); align-items: start; gap: 10px; min-width: 0; padding: 9px 10px; border-bottom: 1px solid #edf1f5; white-space: normal; overflow-wrap: anywhere; line-height: 1.4; }
+  .table-scroll tbody td:last-child { border-bottom: 0; }
+  .table-scroll tbody td::before { content: attr(data-label); color: #52647b; font-size: 11px; font-weight: 700; }
+  .table-scroll tbody td:empty { display: none; }
+  .table-scroll tbody td .progress-cell { min-width: 0; flex-wrap: wrap; }
+  .table-scroll tbody td .icon-action { margin: 0 4px 3px 0; min-width: 34px; min-height: 34px; }
+  .table-card, .nav-page-card { overflow: visible; }
+}

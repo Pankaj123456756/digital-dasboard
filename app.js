@@ -16,6 +16,27 @@ function showPage(name) {
 document.querySelectorAll('[data-page]').forEach(item => item.addEventListener('click', () => showPage(item.dataset.page)));
 const mobileMenuToggle = document.querySelector('#mobile-menu-toggle');
 mobileMenuToggle?.addEventListener('click', () => { const sidebar = document.querySelector('.sidebar'); const open = !sidebar.classList.contains('menu-open'); sidebar.classList.toggle('menu-open', open); mobileMenuToggle.setAttribute('aria-expanded', String(open)); mobileMenuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu'); });
+function labelResponsiveTables() {
+  document.querySelectorAll('table').forEach(table => {
+    const headers = [...table.querySelectorAll('thead th')].map(cell => cell.textContent.trim());
+    if (!headers.length) return;
+    table.querySelectorAll('tbody tr').forEach(row => {
+      [...row.cells].forEach((cell, index) => {
+        if (headers[index]) cell.dataset.label = headers[index];
+      });
+    });
+  });
+}
+labelResponsiveTables();
+let responsiveTableFrame = 0;
+const responsiveTableObserver = new MutationObserver(() => {
+  if (responsiveTableFrame) return;
+  responsiveTableFrame = requestAnimationFrame(() => {
+    responsiveTableFrame = 0;
+    labelResponsiveTables();
+  });
+});
+responsiveTableObserver.observe(document.querySelector('main'), { childList: true, subtree: true });
 const notificationToggle = document.querySelector('#notification-toggle');
 const notificationsPanel = document.querySelector('#notifications-panel');
 function closeNotifications() { if (notificationsPanel) notificationsPanel.hidden = true; if (notificationToggle) notificationToggle.setAttribute('aria-expanded', 'false'); }
