@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>JCC Engineers · Project Management</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=vertical-menu-2027-01" />
     <link rel="stylesheet" href="new-project.css" />
     <link rel="stylesheet" href="analysis.css" />
     <link rel="stylesheet" href="edit-project.css" />
@@ -15,8 +15,8 @@
   <body>
     <div class="app-shell">
       <aside class="sidebar" aria-label="Main navigation">
-        <div class="brand brand-side"><span class="brand-jcc">JCC</span><span>Engineers</span><i></i></div>
-        <nav class="main-nav">
+        <div class="brand brand-side"><span class="brand-mark"><span class="brand-jcc">JCC</span><span>Engineers</span><i></i></span><button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav"><span aria-hidden="true">&#9776;</span><span class="mobile-menu-label">Menu</span></button></div>
+        <nav class="main-nav" id="main-nav">
           <button data-page="home" class="nav-item"><span>⌂</span>Dashboard</button>
           <button data-page="documents" class="nav-item"><span>▤</span>Documents <b>⌄</b></button>
           <button data-page="projects" class="nav-item active"><span>▱</span>Projects</button>
@@ -118,6 +118,6 @@
         <section id="settings-page" class="page"><div class="detail-title-row"><div><h2>Settings</h2><p>Configure organization details and workspace preferences</p></div><button class="primary-btn" id="settings-save">Save changes</button></div><div class="panel nav-page-card settings-grid"><div><h3>Organization profile</h3><label class="field"><span>Organization name</span><input value="JCC Engineers" /></label><label class="field"><span>Contact email</span><input value="admin@jccengineers.in" /></label><label class="field"><span>Default currency</span><select><option>Indian Rupee (₹)</option></select></label></div><div><h3>Workspace preferences</h3><label class="field"><span>Financial year starts</span><select><option>April</option></select></label><label class="field"><span>Date format</span><select><option>DD MMM YYYY</option></select></label><label class="field"><span>Notifications</span><select><option>Email and in-app</option><option>In-app only</option></select></label></div></div></section>
       </main>
     </div>
-    <script src="app.js"></script>
+    <script src="app.js?v=vertical-menu-2027-01"></script>
   </body>
 </html>

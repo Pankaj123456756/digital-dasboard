@@ -6,11 +6,16 @@ function showPage(name) {
   pages[name].classList.add('active-page');
   closeNotifications();
   closeProfileMenu();
+  document.querySelector('.sidebar')?.classList.remove('menu-open');
+  document.querySelector('#mobile-menu-toggle')?.setAttribute('aria-expanded', 'false');
+  document.querySelector('#mobile-menu-toggle')?.setAttribute('aria-label', 'Open navigation menu');
   document.querySelectorAll('[data-page]').forEach(item => item.classList.toggle('active', item.dataset.page === name));
   document.querySelectorAll('.header-page-nav [data-page]').forEach(item => item.classList.toggle('active', item.dataset.page === name));
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 document.querySelectorAll('[data-page]').forEach(item => item.addEventListener('click', () => showPage(item.dataset.page)));
+const mobileMenuToggle = document.querySelector('#mobile-menu-toggle');
+mobileMenuToggle?.addEventListener('click', () => { const sidebar = document.querySelector('.sidebar'); const open = !sidebar.classList.contains('menu-open'); sidebar.classList.toggle('menu-open', open); mobileMenuToggle.setAttribute('aria-expanded', String(open)); mobileMenuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu'); });
 const notificationToggle = document.querySelector('#notification-toggle');
 const notificationsPanel = document.querySelector('#notifications-panel');
 function closeNotifications() { if (notificationsPanel) notificationsPanel.hidden = true; if (notificationToggle) notificationToggle.setAttribute('aria-expanded', 'false'); }

@@ -40,6 +40,7 @@ http.createServer((request, response) => {
     }
     response.writeHead(200, {
       'Content-Type': contentTypes[path.extname(filePath).toLowerCase()] || 'application/octet-stream',
+      'Cache-Control': 'no-store',
     });
     response.end(contents);
   });
